@@ -11,6 +11,7 @@ import logging
 
 from database import get_db, CropPrice, CropProduction
 from mysql_loader import ALLOWED_COMMODITIES, load_monthly_supply_from_prices
+from forecasting.price_forecaster import forecast_commodity_price, calculate_profitability
 from api.gemini_ai import generate_crop_summary, answer_query, generate_voice_response
 
 logger = logging.getLogger(__name__)
@@ -354,7 +355,6 @@ async def get_price_forecast(
     period: str = Query("all"),
 ):
     """Get monthly price forecast for a commodity in a state."""
-    from forecasting.price_forecaster import forecast_commodity_price
     df = get_price_df()
     result = forecast_commodity_price(df, commodity, state, months, history_period=period)
     if "error" in result:
@@ -484,7 +484,7 @@ async def get_scenario_forecast(req: ScenarioForecastRequest):
     Enhanced forecast adjusted for 15 macro factors + sudden events.
     Returns both baseline and scenario-adjusted forecast for comparison.
     """
-    from forecasting.price_forecaster import apply_scenario_to_forecast, forecast_commodity_price
+    from forecasting.price_forecaster import apply_scenario_to_forecast
     df = get_price_df()
 
     base = forecast_commodity_price(
@@ -547,7 +547,6 @@ async def get_profitability(
     period: str = Query("all"),
 ):
     """Get profitability ranking for a commodity across states."""
-    from forecasting.price_forecaster import calculate_profitability
     price_df = get_price_df()
     state_list = [s.strip() for s in states.split(",")]
     filtered = filter_df_by_period(price_df, period)
@@ -629,7 +628,6 @@ async def get_ai_summary(
     }
 
     # Forecast data
-    from forecasting.price_forecaster import calculate_profitability, forecast_commodity_price
     forecast_result = forecast_commodity_price(df, commodity, state_list[0], 12)
     forecast_data = {
         "forecast_3m": forecast_result.get("forecast_3m_price"),

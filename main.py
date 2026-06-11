@@ -30,14 +30,11 @@ async def lifespan(app: FastAPI):
     logger.info("Starting Horticulture Analytics Platform...")
     await init_db()
     init_gemini()
-    # Data loads lazily on first API request (avoids OOM on Render 512MB at startup)
-    if os.getenv("WARM_CACHE_ON_STARTUP", "").lower() in ("1", "true", "yes"):
-        from api.routes import get_price_df, get_monthly_supply_df
-        get_price_df()
-        get_monthly_supply_df()
-        logger.info("Data cache warmed up.")
-    else:
-        logger.info("API ready — price data will load on first request.")
+    # Pre-warm data cache
+    from api.routes import get_price_df, get_monthly_supply_df
+    get_price_df()
+    get_monthly_supply_df()
+    logger.info("Data cache warmed up. API ready.")
     yield
     logger.info("Shutting down...")
 
