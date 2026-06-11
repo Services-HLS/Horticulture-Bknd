@@ -38,6 +38,17 @@ def _cache_path(commodity_list: list[str]) -> Path:
     return _CACHE_DIR / f"prices_{key}.parquet"
 
 
+def _compact_dtypes(df: pd.DataFrame) -> pd.DataFrame:
+    """Reduce memory footprint for large mandi datasets (important on Render 512MB)."""
+    for col in ("modal_price", "min_price", "max_price", "arrivals"):
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce").astype("float32")
+    for col in ("state", "commodity", "market", "variety", "unit", "source"):
+        if col in df.columns:
+            df[col] = df[col].astype("category")
+    return df
+
+
 def _load_from_cache(path: Path) -> Optional[pd.DataFrame]:
     if not path.exists():
         return None
@@ -45,7 +56,7 @@ def _load_from_cache(path: Path) -> Optional[pd.DataFrame]:
     if age_h >= _CACHE_MAX_AGE_HOURS:
         return None
     try:
-        df = pd.read_parquet(path)
+        df = _compact_dtypes(pd.read_parquet(path))
         logger.info("Loaded %d rows from price cache (%.1fh old)", len(df), age_h)
         return df
     except Exception as exc:
@@ -96,6 +107,7 @@ def load_market_prices(
 
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date", "modal_price", "commodity", "state"])
+    df = _compact_dtypes(df)
     df["unit"] = "Quintal"
     df["source"] = "mysql"
 

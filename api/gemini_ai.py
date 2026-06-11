@@ -16,16 +16,17 @@ _client = None
 
 def init_gemini():
     global _client
-    if GEMINI_API_KEY:
-        try:
-            import google.genai as genai
-            _client = genai.Client(api_key=GEMINI_API_KEY)
-            logger.info("Gemini AI initialised (google.genai SDK)")
-        except Exception as e:
-            logger.warning(f"Gemini init failed: {e}")
-            _client = None
-    else:
+    if not GEMINI_API_KEY:
         logger.warning("GEMINI_API_KEY not set — AI features will return placeholder text")
+        return
+    try:
+        import google.generativeai as genai
+        genai.configure(api_key=GEMINI_API_KEY)
+        _client = genai.GenerativeModel("gemini-2.0-flash")
+        logger.info("Gemini AI initialised (google.generativeai)")
+    except Exception as e:
+        logger.warning("Gemini init failed: %s", e)
+        _client = None
 
 
 def _generate(prompt: str, model: str = "gemini-2.0-flash") -> Optional[str]:
@@ -33,10 +34,10 @@ def _generate(prompt: str, model: str = "gemini-2.0-flash") -> Optional[str]:
     if not GEMINI_API_KEY or _client is None:
         return None
     try:
-        response = _client.models.generate_content(model=model, contents=prompt)
+        response = _client.generate_content(prompt)
         return response.text
     except Exception as e:
-        logger.error(f"Gemini generate error: {e}")
+        logger.error("Gemini generate error: %s", e)
         return None
 
 

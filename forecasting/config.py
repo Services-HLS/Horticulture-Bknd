@@ -59,13 +59,25 @@ HARVEST_PEAK_MONTHS = {
     "zaid": (5, 6),
 }
 
-PRIMARY_MODELS = ("xgboost", "lightgbm", "random_forest", "catboost")
-BENCHMARK_MODELS = ("prophet", "sarima", "exponential_smoothing")
+def _is_low_memory() -> bool:
+    explicit = os.getenv("LOW_MEMORY", "").lower()
+    if explicit in ("0", "false", "no"):
+        return False
+    if explicit in ("1", "true", "yes"):
+        return True
+    # Render free/starter instances have 512MB — use lighter models automatically
+    return os.getenv("RENDER") == "true"
+
+
+_LOW_MEMORY = _is_low_memory()
+
+PRIMARY_MODELS = ("random_forest",) if _LOW_MEMORY else ("xgboost", "lightgbm", "random_forest", "catboost")
+BENCHMARK_MODELS = ("sarima", "exponential_smoothing") if _LOW_MEMORY else ("prophet", "sarima", "exponential_smoothing")
 ALL_MODELS = PRIMARY_MODELS + BENCHMARK_MODELS
 
 # Production forecasts must come from trained ML models (recursive multi-step)
 PRODUCTION_MODELS = PRIMARY_MODELS
-STATISTICAL_FALLBACK_MODELS = ("prophet", "sarima", "exponential_smoothing")
+STATISTICAL_FALLBACK_MODELS = BENCHMARK_MODELS
 
 # Always evaluate ML models; statistical only if every ML model fails
 EVALUATION_MODELS = PRODUCTION_MODELS + STATISTICAL_FALLBACK_MODELS
