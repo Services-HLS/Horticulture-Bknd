@@ -1,0 +1,29 @@
+# Virtual environment
+venv/
+.venv/
+
+# Secrets & local config
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Local databases & caches
+*.db
+.cache/
+*.parquet
+*.jsonl
+
+# ML training artifacts
+catboost_info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

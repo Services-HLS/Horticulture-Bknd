@@ -1,0 +1,144 @@
+{
+  "Tomato::Karnataka": {
+    "commodity": "Tomato",
+    "state": "Karnataka",
+    "selected_model": "exponential_smoothing",
+    "metrics": {
+      "rmse": 108.6,
+      "mae": 105.58,
+      "mape": 8.49,
+      "r2": 0.2917
+    },
+    "candidates_evaluated": [
+      "xgboost",
+      "lightgbm",
+      "random_forest",
+      "catboost",
+      "prophet",
+      "sarima",
+      "exponential_smoothing"
+    ],
+    "all_model_metrics": {
+      "xgboost": {
+        "rmse": 451.36,
+        "mae": 432.52,
+        "mape": 35.73,
+        "r2": -11.2343
+      },
+      "lightgbm": {
+        "rmse": 424.53,
+        "mae": 404.44,
+        "mape": 33.47,
+        "r2": -9.823
+      },
+      "random_forest": {
+        "rmse": 442.24,
+        "mae": 422.99,
+        "mape": 34.96,
+        "r2": -10.7446
+      },
+      "catboost": {
+        "rmse": 160.83,
+        "mae": 137.07,
+        "mape": 11.62,
+        "r2": -0.5532
+      },
+      "prophet": {
+        "rmse": 993.25,
+        "mae": 821.17,
+        "mape": 69.72,
+        "r2": -58.2443
+      },
+      "sarima": {
+        "rmse": 140.27,
+        "mae": 139.04,
+        "mape": 11.28,
+        "r2": -0.1816
+      },
+      "exponential_smoothing": {
+        "rmse": 108.6,
+        "mae": 105.58,
+        "mape": 8.49,
+        "r2": 0.2917
+      }
+    },
+    "data_version": "2026-06-09 00:00:00_1521426",
+    "updated_at": "2026-06-11T07:44:16.522648+00:00"
+  },
+  "Potato::Maharashtra": {
+    "commodity": "Potato",
+    "state": "Maharashtra",
+    "selected_model": "exponential_smoothing",
+    "metrics": {
+      "rmse": 334.65,
+      "mae": 315.67,
+      "mape": 43.71,
+      "r2": -7.2066
+    },
+    "candidates_evaluated": [
+      "prophet",
+      "sarima",
+      "exponential_smoothing"
+    ],
+    "all_model_metrics": {
+      "prophet": {
+        "rmse": 408.46,
+        "mae": 394.74,
+        "mape": 51.12,
+        "r2": -11.226
+      },
+      "sarima": {
+        "rmse": 374.09,
+        "mae": 353.48,
+        "mape": 48.91,
+        "r2": -9.2549
+      },
+      "exponential_smoothing": {
+        "rmse": 334.65,
+        "mae": 315.67,
+        "mape": 43.71,
+        "r2": -7.2066
+      }
+    },
+    "data_version": "2026-06-09 00:00:00_1521426",
+    "updated_at": "2026-06-11T07:39:51.661704+00:00"
+  },
+  "Tomato::Bihar": {
+    "commodity": "Tomato",
+    "state": "Bihar",
+    "selected_model": "sarima",
+    "metrics": {
+      "rmse": 513.8,
+      "mae": 501.61,
+      "mape": 13.14,
+      "r2": -0.3556
+    },
+    "candidates_evaluated": [
+      "prophet",
+      "sarima",
+      "exponential_smoothing"
+    ],
+    "all_model_metrics": {
+      "prophet": {
+        "rmse": 1647.67,
+        "mae": 1580.24,
+        "mape": 41.64,
+        "r2": -12.9402
+      },
+      "sarima": {
+        "rmse": 513.8,
+        "mae": 501.61,
+        "mape": 13.14,
+        "r2": -0.3556
+      },
+      "exponential_smoothing": {
+        "rmse": 567.63,
+        "mae": 407.45,
+        "mape": 12.13,
+        "r2": -0.6545
+      }
+    },
+    "data_version": "2026-06-09 00:00:00_1521426",
+    "updated_at": "2026-06-11T07:45:59.735202+00:00"
+  }
+}
